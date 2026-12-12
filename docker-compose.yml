@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: chatproprio_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chatproprio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chatproprio_secret_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-chatproprio}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - chatproprio_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chatproprio} -d ${POSTGRES_DB:-chatproprio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: chatproprio_api
+    profiles: ["fullstack"]
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-chatproprio}:${POSTGRES_PASSWORD:-chatproprio_secret_2026}@db:5432/${POSTGRES_DB:-chatproprio}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  chatproprio_pgdata:

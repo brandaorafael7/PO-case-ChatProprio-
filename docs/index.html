@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case de Product Owner — ChatProprio | Central Omnichannel</title>
+  <meta name="description" content="Case de Product Owner: como estruturar um MVP proprietário de atendimento omnichannel (WhatsApp e Instagram) para o varejo de eletrodomésticos eliminando custo por mensagem." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Case de Product Owner — ChatProprio (Omnichannel WhatsApp & Instagram)" />
+  <meta property="og:description" content="Substituindo uma plataforma paga por mensagem por um MVP proprietário de atendimento omnichannel para o varejo." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700' font-size='14'%3ECP%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --brand: #dc2626;
+      --brand-dark: #b91c1c;
+      --brand-soft: #fef2f2;
+      --brand-border: #fecaca;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --ok-border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* Top Sticky Navigation (Hidden on Print) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-label {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 150ms ease;
+    }
+
+    .btn-print:hover {
+      background: var(--brand-dark);
+    }
+
+    /* Main Document Container */
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand);
+      border-radius: 14px;
+      padding: 36px 40px 32px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+      max-width: 780px;
+    }
+
+    .hero-lead {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.65;
+    }
+
+    .meta-strip {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .meta-item dt {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .meta-item dd {
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-note {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px 36px;
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Callout HMW */
+    .callout {
+      margin-top: 18px;
+      border-left: 3px solid var(--brand);
+      background: var(--brand-soft);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+    }
+
+    .callout-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .callout p {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* Two-column Comparison */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: var(--bg);
+    }
+
+    .panel.highlight {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    /* Personas Grid */
+    .personas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .persona-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+
+    .persona-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .persona-sub {
+      font-size: 11.5px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .persona-row {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .persona-row span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-core {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border-color: var(--brand-border);
+    }
+
+    .pill-val {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: var(--ok-border);
+    }
+
+    .pill-cut {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    /* Visual Flow Diagram */
+    .flow-diagram {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 20px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+    }
+
+    .flow-node.accent {
+      border-color: var(--brand-border);
+      background: var(--brand-soft);
+    }
+
+    .flow-step-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flow-step-title {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .flow-step-desc {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Miniature UI Preview (Red & White Workspace) */
+    .ui-frame {
+      margin-top: 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .ui-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ui-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .ui-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d4d4d8;
+    }
+
+    .ui-workspace {
+      display: grid;
+      grid-template-columns: 44px 210px 1fr 200px;
+      min-height: 240px;
+      font-size: 11.5px;
+    }
+
+    .ui-rail {
+      border-right: 1px solid var(--border);
+      background: #fff;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ui-rail-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ui-rail-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+    }
+
+    .ui-rail-dot.active {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+    }
+
+    .ui-col-list {
+      border-right: 1px solid var(--border);
+      padding: 10px;
+      background: #fff;
+    }
+
+    .ui-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .ui-tabs .on {
+      background: #fff;
+      color: var(--brand);
+      border-radius: 4px;
+      padding: 2px 0;
+    }
+
+    .ui-row {
+      padding: 7px 8px;
+      border-radius: 7px;
+      margin-bottom: 5px;
+      border-left: 2px solid transparent;
+    }
+
+    .ui-row.selected {
+      background: var(--brand-soft);
+      border-left-color: var(--brand);
+    }
+
+    .ui-row-name {
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+
+    .ui-row-sub {
+      color: var(--text-muted);
+      font-size: 10px;
+      margin-top: 2px;
+    }
+
+    .ui-col-chat {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+
+    .ui-chat-head {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ui-claim-btn {
+      background: var(--brand);
+      color: #fff;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .ui-chat-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ui-bubble {
+      max-width: 82%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .ui-bubble.in {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      color: var(--text);
+    }
+
+    .ui-bubble.out {
+      background: var(--brand);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .ui-col-crm {
+      background: #fff;
+      padding: 10px 12px;
+    }
+
+    .ui-crm-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ui-crm-field {
+      margin-bottom: 6px;
+    }
+
+    .ui-crm-field span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .ui-crm-field strong {
+      font-size: 11px;
+    }
+
+    .ui-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .ui-tags span {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* Backlog Cards */
+    .epics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .epic-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--surface);
+    }
+
+    .epic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .epic-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .story-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .story-code {
+      font-weight: 700;
+      color: var(--brand);
+      margin-right: 4px;
+    }
+
+    /* Roadmap */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .roadmap-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--bg);
+    }
+
+    .roadmap-card.current {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+    }
+
+    .phase-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+    }
+
+    .roadmap-card h4 {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive (Screen Only — Never trigger on A4 Print/PDF!) */
+    @media screen and (max-width: 820px) {
+      .nav-links { display: none; }
+      .meta-strip, .kpi-grid, .personas-grid, .two-col, .epics-grid, .roadmap-grid, .flow-steps {
+        grid-template-columns: 1fr;
+      }
+      .ui-workspace {
+        grid-template-columns: 1fr;
+      }
+      .ui-rail, .ui-col-crm { display: none; }
+      .hero, .section { padding: 22px 20px; }
+    }
+
+    /* Print / PDF Rules */
+    @page {
+      size: A4;
+      margin: 9mm 10mm 10mm 10mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11px;
+        line-height: 1.42;
+      }
+      .topbar {
+        display: none !important;
+      }
+      .page {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .hero {
+        border-radius: 10px;
+        padding: 16px 20px 14px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .section {
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .section-header {
+        margin-bottom: 10px;
+        padding-bottom: 7px;
+      }
+      .kpi-grid {
+        gap: 8px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .kpi-card {
+        padding: 9px 11px;
+      }
+      .kpi-value {
+        font-size: 18px;
+      }
+      .hero h1 {
+        font-size: 19px;
+      }
+      .hero-lead {
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .meta-strip {
+        margin-top: 10px;
+        padding-top: 10px;
+        gap: 10px;
+      }
+      .section h2 {
+        font-size: 14.5px;
+      }
+      .section h3 {
+        font-size: 12.5px;
+        margin-top: 12px;
+        break-after: avoid;
+      }
+      .callout {
+        margin-top: 10px;
+        padding: 10px 14px;
+      }
+      .panel {
+        padding: 12px 14px;
+      }
+      .flow-steps {
+        gap: 6px;
+      }
+      .flow-node {
+        padding: 8px;
+      }
+      .flow-step-title {
+        font-size: 11px;
+      }
+      .flow-step-desc {
+        font-size: 10px;
+      }
+      .ui-workspace {
+        grid-template-columns: 36px 160px 1fr 150px;
+        min-height: 185px;
+      }
+      .footer {
+        margin-top: 10px;
+        padding-top: 8px;
+        break-inside: avoid;
+      }
+      .table-wrap, .epic-card, .persona-card, .roadmap-card, .ui-frame, .flow-diagram {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar (Hidden when exporting PDF) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="#topo">
+        <div class="brand-icon">CP</div>
+        <div>
+          <span class="brand-label">ChatProprio</span>
+          <span class="brand-sub">Portfólio de Product Owner</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Seções do case">
+        <a href="#contexto">Contexto</a>
+        <a href="#estrategia">Corte de Escopo</a>
+        <a href="#produto">Produto &amp; Fluxo</a>
+        <a href="#backlog">Backlog</a>
+        <a href="#metricas">Métricas &amp; Roadmap</a>
+      </nav>
+
+      <a class="btn-print" href="./case-po-chatproprio.pdf" download="Case-PO-ChatProprio.pdf">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" x2="12" y1="15" y2="3"/>
+        </svg>
+        Baixar PDF
+      </a>
+    </div>
+  </header>
+
+  <main id="topo" class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">Case de Produto • Product Owner</div>
+      <h1>ChatProprio: Substituindo um Chatbot Pago por Mensagem por um MVP Proprietário de Vendas Omnichannel</h1>
+      <p class="hero-lead">
+        Como identifiquei o desalinhamento econômico entre uma plataforma SaaS cobrada por mensagem e o uso real de uma <strong>rede varejista multi-lojas de eletrodomésticos</strong>, conduzi um corte disciplinado de escopo e entreguei um MVP funcional pronto para validação executiva ao vivo.
+      </p>
+
+      <dl class="meta-strip">
+        <div class="meta-item">
+          <dt>Papel</dt>
+          <dd>Product Owner &amp; Builder</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Segmento</dt>
+          <dd>Varejo de Eletrodomésticos</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Canais</dt>
+          <dd>WhatsApp &amp; Instagram DM</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Estágio</dt>
+          <dd>MVP Pronto para Pitch</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Operational KPIs (Privacy-Safe) -->
+    <section class="kpi-grid" aria-label="Indicadores do projeto">
+      <div class="kpi-card">
+        <div class="kpi-value">Multi-lojas</div>
+        <div class="kpi-label">Operação varejista</div>
+        <div class="kpi-note">Equipe comercial distribuída</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">~30/dia</div>
+        <div class="kpi-label">Atendimentos virtuais</div>
+        <div class="kpi-note">750 a 900 leads/mês via WA e IG</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">2 canais</div>
+        <div class="kpi-label">Entrada unificada</div>
+        <div class="kpi-note">WhatsApp e Instagram Direct</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">R$ 0/msg</div>
+        <div class="kpi-label">Taxa de plataforma própria</div>
+        <div class="kpi-note">Elimina cobrança variável por mensagem</div>
+      </div>
+    </section>
+
+    <!-- 1. Context & Problem -->
+    <section id="contexto" class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Contexto &amp; Diagnóstico de Negócio</h2>
+      </div>
+      <p>
+        A operação digital da rede capta diariamente cerca de <strong>30 clientes interessados em eletrodomésticos</strong> através de anúncios/Direct no <strong>Instagram</strong> e contato direto no <strong>WhatsApp</strong>. Hoje, esse atendimento roda sobre uma plataforma de chatbot terceirizada que cobra de forma recorrente e <strong>por mensagem enviada</strong>.
+      </p>
+      <p>
+        Ao analisar o uso real no dia a dia comercial, ficou evidente um forte desalinhamento de produto e custo: apesar de pagar por uma plataforma robusta, a operação utiliza apenas a camada mais simples — recepção inicial e fila de atendimento para o vendedor humano conduzir a venda consultiva.
+      </p>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Cenário Atual (Dor Econômica &amp; Operacional)</div>
+          <ul class="bullet-list">
+            <li><strong>Cobrança por mensagem penaliza vendas consultivas:</strong> negociar eletrodomésticos exige trocas sobre voltagem, medidas, entrega e parcelamento.</li>
+            <li><strong>Subutilização crônica:</strong> a equipe usa ~10% das funcionalidades pagas na licença de terceiros.</li>
+            <li><strong>Baixa autonomia:</strong> dependência de suporte/configuração externa para ajustes simples de roteiro e equipe.</li>
+          </ul>
+        </div>
+        <div class="panel highlight">
+          <div class="panel-title">Proposta de Valor do ChatProprio</div>
+          <ul class="bullet-list">
+            <li><strong>Central proprietária enxuta:</strong> feita sob medida para o fluxo real <em>Triagem → Fila → Vendedor</em>.</li>
+            <li><strong>Perfis individuais escaláveis:</strong> suporte para toda a equipe comercial sem custo extra por assento de SaaS.</li>
+            <li><strong>Autonomia comercial:</strong> o gestor edita o chatbot, gerencia perfis e acompanha origem dos leads em tempo real.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">How Might We (Declaração do Problema)</div>
+        <p>
+          "Como oferecer aos vendedores uma central simples, confiável e proprietária para atender leads do Instagram e WhatsApp — eliminando o custo por mensagem de plataformas terceiras — e provar esse valor ao vivo para a liderança antes de travar em aprovações externas?"
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Personas -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Personas &amp; Necessidades Mapeadas</h2>
+      </div>
+      <div class="personas-grid">
+        <article class="persona-card">
+          <div class="persona-role">Vendedor de Loja</div>
+          <div class="persona-sub">Equipe Comercial • Atendimento</div>
+          <div class="persona-row">
+            <span>Objetivo</span>
+            Pegar rapidamente clientes da fila, ver o contexto do pedido e conduzir a venda sem atrito.
+          </div>
+          <div class="persona-row">
+            <span>Dor Principal</span>
+            Atendimentos duplicados com colegas e falta de histórico organizado do cliente.
+          </div>
+          <div class="persona-row">
+            <span>Entrega no MVP</span>
+            Botão único <strong>Assumir</strong> com trava de concorrência, ficha editável, respostas rápidas e notas internas.
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-role">Gestor Comercial</div>
+          <div class="persona-sub">Supervisão &amp; Operação</div>
+          <div class="persona-row">
+            <span>Objetivo</span>
+            Manter o roteiro do bot atualizado, gerenciar acessos da equipe e acompanhar resultados por canal.
+          </div>
+          <div class="persona-row">
+            <span>Dor Principal</span>
+            Falta de agilidade para alterar mensagens do bot e pouca visibilidade de conversão IG vs. WA.
+          </div>
+          <div class="persona-row">
+            <span>Entrega no MVP</span>
+            Editor de triagem sem código, gestão de equipe (Admin) e painel gerencial de KPIs.
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-role">Diretoria / Liderança</div>
+          <div class="persona-sub">Decisores da Aprovação</div>
+          <div class="persona-row">
+            <span>Objetivo</span>
+            Reduzir custos variáveis de mensageria mantendo ou elevando o ritmo de vendas online.
+          </div>
+          <div class="persona-row">
+            <span>Dor Principal</span>
+            Custo alto por mensagem frente ao volume real e receio de migrar para um protótipo imaturo.
+          </div>
+          <div class="persona-row">
+            <span>Entrega no MVP</span>
+            Produto apresentável ao vivo com visual corporativo limpo (vermelho e branco) e webhooks prontos.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Scope Cut & Strategy -->
+    <section id="estrategia" class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Estratégia de PO: Disciplina de Corte de Escopo &amp; Trade-offs</h2>
+      </div>
+      <p>
+        A decisão mais determinante deste case foi <strong>despriorizar o excesso</strong>. Uma versão exploratória anterior continha catálogo com busca vetorial, vitrine web, checkout PIX, simulador de carnê e importação de ERP. Como PO, confrontei esse escopo com a rotina real do time comercial e cortei tudo o que não acelerava a validação.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%;">Capacidade</th>
+              <th style="width: 18%;">Decisão</th>
+              <th>Racional de Produto (Product Ownership)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Triagem + Fila Omnichannel (WA &amp; IG)</strong></td>
+              <td><span class="pill pill-core">Core MVP</span></td>
+              <td>Ataca 100% do fluxo real que hoje gera receita na operação digital da empresa.</td>
+            </tr>
+            <tr>
+              <td><strong>Perfis individuais + Trava atômica</strong></td>
+              <td><span class="pill pill-core">Core MVP</span></td>
+              <td>Viabiliza operação segura com toda a equipe, impedindo dois vendedores de assumirem o mesmo lead (<code>409 Conflict</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Simulador WhatsApp &amp; Instagram embutido</strong></td>
+              <td><span class="pill pill-val">Validação Pitch</span></td>
+              <td>Permite demonstrar o produto ao vivo na apresentação executiva sem travar semanas na revisão de aplicativo da Meta antes do "sim", mantendo os webhooks reais prontos no backend.</td>
+            </tr>
+            <tr>
+              <td><strong>Bot determinístico configurável</strong></td>
+              <td><span class="pill pill-core">Core MVP</span></td>
+              <td>Substitui LLMs pagos na triagem inicial: custo zero por mensagem, resposta instantânea e zero risco de alucinação de preço ou estoque.</td>
+            </tr>
+            <tr>
+              <td><strong>Identidade Vermelho e Branco</strong></td>
+              <td><span class="pill pill-val">Adoção</span></td>
+              <td>Visual corporativo alinhado à identidade da operação aumenta a percepção de produto pronto durante a apresentação executiva.</td>
+            </tr>
+            <tr>
+              <td><strong>Vitrine, Catálogo Vetorial, PIX e Carnê</strong></td>
+              <td><span class="pill pill-cut">Cortado (Out)</span></td>
+              <td>O vendedor fecha o pedido consultivamente e fatura no ERP interno; manter e-commerce paralelo aumentaria complexidade sem melhorar a decisão de compra.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Product & Flow -->
+    <section id="produto" class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Arquitetura Funcional &amp; Experiência do ChatProprio</h2>
+      </div>
+      <p>
+        O fluxo ponta a ponta foi desenhado para funcionar em tempo real via WebSockets, com persistência unificada de contatos e histórico, rodando localmente sem fricção na demonstração (SQLite) e preparado para PostgreSQL + APIs oficiais da Meta / Evolution em produção.
+      </p>
+
+      <div class="flow-diagram">
+        <div class="flow-steps">
+          <div class="flow-node">
+            <div class="flow-step-num">Etapa 1</div>
+            <div class="flow-step-title">Entrada Omnichannel</div>
+            <div class="flow-step-desc">Lead envia DM no Instagram ou mensagem no WhatsApp.</div>
+          </div>
+          <div class="flow-node accent">
+            <div class="flow-step-num">Etapa 2</div>
+            <div class="flow-step-title">Chatbot Triagem</div>
+            <div class="flow-step-desc">Boas-vindas e opções editáveis pelo gestor capturam o assunto.</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Etapa 3</div>
+            <div class="flow-step-title">Fila em Tempo Real</div>
+            <div class="flow-step-desc">Conversa cai na fila compartilhada com badge do canal e dados do cliente.</div>
+          </div>
+          <div class="flow-node accent">
+            <div class="flow-step-num">Etapa 4</div>
+            <div class="flow-step-title">Vendedor Assume</div>
+            <div class="flow-step-desc">Atribuição atômica, chat ao vivo, respostas rápidas, notas e tags.</div>
+          </div>
+          <div class="flow-node">
+            <div class="flow-step-num">Etapa 5</div>
+            <div class="flow-step-title">Desfecho &amp; KPIs</div>
+            <div class="flow-step-desc">Encerramento tabulado alimenta o Painel Gerencial da equipe.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Miniature Visual Representation of ChatProprio UI -->
+      <div class="ui-frame" aria-label="Representação visual da interface ChatProprio em 3 colunas">
+        <div class="ui-chrome">
+          <div class="ui-dots"><span></span><span></span><span></span></div>
+          <div>ChatProprio — Central de Atendimento (Identidade Vermelho &amp; Branco)</div>
+          <div>Tempo real • WebSocket</div>
+        </div>
+        <div class="ui-workspace">
+          <div class="ui-rail">
+            <div class="ui-rail-logo">CP</div>
+            <div class="ui-rail-dot active"></div>
+            <div class="ui-rail-dot"></div>
+            <div class="ui-rail-dot"></div>
+            <div class="ui-rail-dot"></div>
+          </div>
+          <div class="ui-col-list">
+            <div class="ui-tabs">
+              <div class="on">Fila (2)</div>
+              <div>Meus (1)</div>
+              <div>Todos</div>
+            </div>
+            <div class="ui-row selected">
+              <div class="ui-row-name"><span>Camila Ferreira</span><span style="color:#dc2626">IG</span></div>
+              <div class="ui-row-sub">Quero saber valores e entrega...</div>
+            </div>
+            <div class="ui-row">
+              <div class="ui-row-name"><span>Lucas Oliveira</span><span style="color:#059669">WA</span></div>
+              <div class="ui-row-sub">Tem pronta entrega e parcela?</div>
+            </div>
+            <div class="ui-row">
+              <div class="ui-row-name"><span>Fernanda A.</span><span style="color:#059669">WA</span></div>
+              <div class="ui-row-sub">Pode fechar no valor combinado!</div>
+            </div>
+          </div>
+          <div class="ui-col-chat">
+            <div class="ui-chat-head">
+              <div><strong>Camila Ferreira</strong> <span style="color:#71717a;font-size:10px">@camila.ferreira • Instagram</span></div>
+              <div class="ui-claim-btn">Assumir atendimento</div>
+            </div>
+            <div class="ui-chat-body">
+              <div class="ui-bubble in"><strong>ChatProprio (Bot):</strong> Olá! Para direcionar você ao vendedor certo, escolha uma opção: 1. Quero comprar / Orçamento</div>
+              <div class="ui-bubble in">Vi o anúncio no Instagram! Quero saber valores da geladeira e prazo de envio.</div>
+              <div class="ui-bubble out">Oi Camila! Sou da equipe de vendas e já assumi seu atendimento. Vou te passar as condições agora!</div>
+            </div>
+          </div>
+          <div class="ui-col-crm">
+            <div class="ui-crm-title">Dados do Cliente</div>
+            <div class="ui-crm-field"><span>Nome</span><strong>Camila Ferreira</strong></div>
+            <div class="ui-crm-field"><span>Instagram</span><strong>@camila.ferreira</strong></div>
+            <div class="ui-crm-field"><span>WhatsApp</span><strong>+55 (11) 98842-1090</strong></div>
+            <div class="ui-crm-field"><span>Assunto</span><strong>Quero comprar</strong></div>
+            <div class="ui-tags">
+              <span>Instagram</span>
+              <span>Lead Quente</span>
+              <span>Orçamento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Backlog -->
+    <section id="backlog" class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Backlog Priorizado &amp; Histórias de Usuário (MVP)</h2>
+      </div>
+      <div class="epics-grid">
+        <article class="epic-card">
+          <div class="epic-head">
+            <div class="epic-title">Épico 1 — Perfis &amp; Governança</div>
+            <span class="pill pill-core">Must Have</span>
+          </div>
+          <ul class="story-list">
+            <li><span class="story-code">US-01</span> Login individual (JWT) por colaborador com alternância de disponibilidade (<em>Online / Em pausa</em>).</li>
+            <li><span class="story-code">US-02</span> Gestão de equipe exclusiva para perfil <strong>Gestor (Admin)</strong>: criação e ativação/desativação de contas.</li>
+          </ul>
+        </article>
+
+        <article class="epic-card">
+          <div class="epic-head">
+            <div class="epic-title">Épico 2 — Triagem &amp; Fila Omnichannel</div>
+            <span class="pill pill-core">Must Have</span>
+          </div>
+          <ul class="story-list">
+            <li><span class="story-code">US-03</span> Recepção automática no WhatsApp e Instagram com opções de triagem e encaminhamento à fila.</li>
+            <li><span class="story-code">US-04</span> Fila compartilhada com filtro por canal e <strong>claim atômico</strong> (garante ausência de atendimento duplicado).</li>
+          </ul>
+        </article>
+
+        <article class="epic-card">
+          <div class="epic-head">
+            <div class="epic-title">Épico 3 — Atendimento &amp; CRM Leve</div>
+            <span class="pill pill-core">Must Have</span>
+          </div>
+          <ul class="story-list">
+            <li><span class="story-code">US-05</span> Ficha lateral editável do cliente com telefone, <code>@instagram</code>, tags e anotações persistentes.</li>
+            <li><span class="story-code">US-06</span> Respostas rápidas, notas internas visíveis só à equipe, transferência entre colegas e encerramento tabulado.</li>
+          </ul>
+        </article>
+
+        <article class="epic-card">
+          <div class="epic-head">
+            <div class="epic-title">Épico 4 — Autonomia, KPIs &amp; Demo</div>
+            <span class="pill pill-val">Should Have</span>
+          </div>
+          <ul class="story-list">
+            <li><span class="story-code">US-07</span> Editor visual das mensagens e opções do chatbot + painel de status dos webhooks.</li>
+            <li><span class="story-code">US-08</span> Painel gerencial (fila, origem WA vs. IG, vendas fechadas) + <strong>Simulador de Cliente</strong> ao vivo.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Metrics & Roadmap -->
+    <section id="metricas" class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Métricas de Sucesso &amp; Roadmap de Escala</h2>
+      </div>
+
+      <div class="callout" style="margin-top: 0; margin-bottom: 18px;">
+        <div class="callout-title">North Star Metric</div>
+        <p>
+          Volume mensal de atendimentos digitais convertidos em vendas fechadas com menor custo operacional por atendimento.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensão</th>
+              <th>Indicadores-Chave (KPIs)</th>
+              <th>Objetivo na Validação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Negócio</strong></td>
+              <td>Custo mensal de mensageria vs. plataforma anterior; Custo por atendimento concluído</td>
+              <td>Comprovar economia recorrente ao eliminar taxa de plataforma por mensagem.</td>
+            </tr>
+            <tr>
+              <td><strong>Operação</strong></td>
+              <td>Tempo médio até 1ª resposta humana; Leads por canal (IG vs. WA); Taxa de abandono na fila</td>
+              <td>Garantir SLA ágil para os ~30 clientes/dia sem perda de leads.</td>
+            </tr>
+            <tr>
+              <td><strong>Adoção</strong></td>
+              <td>% de vendedores ativos com perfil próprio; % de encerramentos com desfecho tabulado</td>
+              <td>Validar aderência real da equipe no piloto antes de expandir para toda a rede.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Roadmap Pós-Aprovação Executiva</h3>
+      <div class="roadmap-grid">
+        <div class="roadmap-card current">
+          <div class="phase-tag">Fase 1 • Atual</div>
+          <h4>MVP &amp; Piloto Controlado</h4>
+          <ul class="bullet-list">
+            <li>Pitch executivo ao vivo com simulador.</li>
+            <li>Piloto inicial com WhatsApp e Instagram reais conectados.</li>
+            <li>Medição de economia real e tempo de resposta.</li>
+          </ul>
+        </div>
+        <div class="roadmap-card">
+          <div class="phase-tag">Fase 2 • Escala</div>
+          <h4>Rollout Multi-lojas</h4>
+          <ul class="bullet-list">
+            <li>Segmentação de filas e acessos por unidade.</li>
+            <li>Transferência assistida entre lojas.</li>
+            <li>Ranking gerencial de conversão por filial.</li>
+          </ul>
+        </div>
+        <div class="roadmap-card">
+          <div class="phase-tag">Fase 3 • Evolução</div>
+          <h4>Inteligência Comercial</h4>
+          <ul class="bullet-list">
+            <li>Consulta rápida de estoque do ERP no painel do vendedor.</li>
+            <li>Lembretes automáticos de follow-up de orçamento.</li>
+            <li>Pesquisa de satisfação pós-atendimento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Learnings -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Principais Aprendizados como Product Owner</h2>
+      </div>
+      <ul class="bullet-list">
+        <li><strong>Cortar escopo gera mais valor do que empilhar features:</strong> remover módulos de e-commerce que pareciam complexos tornou o produto mais claro para os vendedores e mais fácil de defender financeiramente para a liderança.</li>
+        <li><strong>Desbloquear a decisão vem antes da integração perfeita:</strong> embutir um simulador fiel sobre a mesma camada de entrada dos webhooks eliminou semanas de espera burocrática antes de obter o patrocínio executivo.</li>
+        <li><strong>A dor comercial muitas vezes mora no modelo de precificação:</strong> enxergar que a cobrança por mensagem punia o atendimento consultivo de eletrodomésticos transformou uma ideia técnica em um <em>business case</em> objetivo.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span><strong>ChatProprio</strong> • Case de Portfólio — Product Owner</span>
+      <span>MVP validado ponta a ponta (FastAPI + WebSocket + Next.js)</span>
+    </footer>
+  </main>
+</body>
+</html>
